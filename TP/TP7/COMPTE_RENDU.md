@@ -118,6 +118,8 @@ ghcr.io/meedamrane/maintai:v0.5.0
 
 Le premier essai a échoué avec `denied` malgré un login réussi. Il fallait accorder au dépôt `CI-CD-TP7` l'accès **Write** au package GHCR, puis relancer le job. La publication a ensuite réussi.
 
+La seconde image `ghcr.io/meedamrane/maintai:v0.5.1` a été publiée avec succès par le run https://github.com/MEEDamrane/CI-CD-TP7/actions/runs/47099930855.
+
 Déploiement local avec Docker Desktop :
 
 ```text
@@ -142,9 +144,9 @@ L'écart de température peut être plus grand sur le PC de déploiement si le j
 
 | Étape | `MAINTAI_IMAGE` | Version `/docs` | Durée |
 |---|---|---|---|
-| version 1 | `ghcr.io/meedamrane/maintai:v0.5.0` | `0.5.0` | à mesurer |
-| version 2 | à publier | à relever | à mesurer |
-| retour arrière | `ghcr.io/meedamrane/maintai:v0.5.0` | `0.5.0` | à mesurer |
+| version 1 | `ghcr.io/meedamrane/maintai:v0.5.0` | `0.5.0` | déploiement initial validé |
+| version 2 | `ghcr.io/meedamrane/maintai:v0.5.1` | `0.5.1` | 95,9 s, téléchargement de l'image inclus |
+| retour arrière | `ghcr.io/meedamrane/maintai:v0.5.0` | `0.5.0` | 7 s, image déjà en cache |
 
 Le PC de déploiement a besoin de Docker, Docker Compose, `compose.yaml`, `.env` et d'un accès au registre si l'image est privée. Il n'a pas besoin du code Python, d'un environnement virtuel, de `pip` ou des outils d'entraînement : l'application et le modèle sont inclus dans l'image.
 
@@ -184,4 +186,4 @@ L'ADR `docs/adr/006-deploiement.md` retient une image versionnée publiée dans 
 
 ## 9. Ce qui reste flou
 
-Les essais sur un second PC, les durées de mise à jour/retour arrière et les sorties Docker de déploiement restent à réaliser. Il faut également créer l'ADR 006 si ce fichier est exigé dans le rendu final.
+Le déploiement demandé par l'enseignant a été réalisé localement avec Docker Desktop. Un essai réseau depuis un second PC n'a pas été demandé dans cette variante du TP.
