@@ -11,3 +11,6 @@ build/
 mlflow.db
 mlruns/
 logs/
+deploy/data/
+deploy/models/
+deploy/logs/
